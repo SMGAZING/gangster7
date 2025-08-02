@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUTURE CITY - GANGSTER</title>
+    <link rel="icon" href="logo.jpg">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Audiowide&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Grid */
+        .grid-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0,255,255,0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .grid-lines::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #00ffff;
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            box-shadow: 0 0 10px #00ffff;
+        }
+
+        .particle:nth-child(even) {
+            background: #ff0080;
+            box-shadow: 0 0 10px #ff0080;
+        }
+
+        .particle:nth-child(3n) {
+            background: #ffff00;
+            box-shadow: 0 0 10px #ffff00;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 1; }
+            50% { transform: translateY(-30px) rotate(180deg) scale(1.5); opacity: 0.7; }
+        }
+
+        /* Scanning Effect */
+        .scan-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ffff, transparent);
+            animation: scan 4s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(-100vh); }
+            100% { transform: translateY(100vh); }
+        }
+
+        /* Futuristic Title */
+        .city-title {
+            font-family: 'Audiowide', cursive;
+            background: linear-gradient(45deg, #00ffff, #ff0080, #ffff00, #00ffff);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 4rem;
+            font-weight: 900;
+            text-shadow: 0 0 30px rgba(0,255,255,0.5);
+            letter-spacing: 0.3em;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Alert System */
+        .alert-system {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(145deg, rgba(255,0,0,0.15), rgba(255,0,0,0.05));
+            backdrop-filter: blur(10px);
+            border: 2px solid #ff0000;
+            border-radius: 20px;
+            color: #ff0000;
+            font-weight: 600;
+            box-shadow: 0 0 30px rgba(255,0,0,0.4);
+            animation: alertPulse 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .alert-system::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,0,0,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .alert-system:hover::before {
+            left: 100%;
+        }
+
+        @keyframes alertPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        /* Custom Alert Style - Warning */
+        #alert {
+            margin: 30px auto 20px auto;
+            padding: 25px 40px;
+            max-width: 700px;
+            background: repeating-linear-gradient(135deg, rgba(255,0,0,0.25) 0 20px, rgba(255,255,0,0.10) 20px 40px);
+            border: 4px solid #ff0000;
+            border-radius: 25px;
+            color: #fff200;
+            font-family: 'Orbitron', 'Rajdhani', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-align: center;
+            text-shadow: 0 0 20px #ff0000, 0 0 10px #fff200;
+            box-shadow: 0 0 50px 10px rgba(255,0,0,0.3), 0 0 100px 10px rgba(255,255,0,0.15);
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+            animation: alertGlow 0.8s infinite alternate, alertShake 0.4s infinite linear;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+        }
+        #alert::before {
+            content: "\26A0"; /* Unicode warning sign */
+            font-size: 2.5rem;
+            color: #ff0000;
+            text-shadow: 0 0 15px #fff200, 0 0 10px #ff0000;
+            animation: iconPulse 1s infinite alternate;
+        }
+        @keyframes alertGlow {
+            0% { box-shadow: 0 0 50px 10px #ff0000, 0 0 100px 10px #fff200; border-color: #ff0000; }
+            100% { box-shadow: 0 0 100px 20px #fff200, 0 0 120px 20px #ff0000; border-color: #fff200; }
+        }
+        @keyframes alertShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        @keyframes iconPulse {
+            0% { color: #ff0000; }
+            100% { color: #fff200; }
+        }
+
+        /* City Stats */
+        .city-stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 40px 20px;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 250px;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .stat-card:hover::before {
+            left: 100%;
+        }
+
+        .stat-card h2 {
+            margin-top: 0;
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #00ffff;
+            text-shadow: 0 0 15px rgba(0,255,255,0.6);
+        }
+
+        .stat-value {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 0 25px currentColor;
+            font-family: 'Orbitron', monospace;
+            color: #ffff00;
+        }
+
+        /* Building Grid */
+        .building-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 20px;
+        }
+
+        .building-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .building-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        .building-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .building-card:hover::before {
+            left: 100%;
+        }
+
+        .building-card h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #00ffff;
+            text-shadow: 0 0 15px rgba(0,255,255,0.6);
+        }
+
+        .building-image {
+            width: 100%;
+            max-width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 2px solid rgba(0,255,255,0.3);
+            transition: all 0.3s ease;
+            filter: contrast(1.1) brightness(1.1);
+        }
+
+        .building-card:hover .building-image {
+            border-color: rgba(0,255,255,0.8);
+            box-shadow: 0 0 20px rgba(0,255,255,0.4);
+            transform: scale(1.05);
+        }
+
+        /* Status Indicators */
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #00ff00;
+            box-shadow: 0 0 15px #00ff00;
+            animation: pulse 2s ease-in-out infinite;
+            display: inline-block;
+            margin-right: 12px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.3); }
+        }
+
+        /* System Status */
+        .system-status {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: #00ffff;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Orbitron', monospace;
+            padding: 10px;
+            background: rgba(0,255,255,0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(0,255,255,0.3);
+        }
+
+        /* Energy Bar */
+        .energy-bar {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 200px;
+            height: 20px;
+            background: rgba(0,0,0,0.5);
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .energy-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff00, #00ffff, #00ff00);
+            background-size: 200% 100%;
+            animation: energyFlow 3s ease-in-out infinite;
+            width: 75%;
+        }
+
+        @keyframes energyFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Navigation */
+        .nav-button {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #ff0080, #cc0066, #ff0080);
+            background-size: 200% 200%;
+            animation: gradientShift 2s ease-in-out infinite;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Orbitron', monospace;
+            box-shadow: 0 0 30px rgba(255,0,128,0.4);
+            transition: all 0.3s ease;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 50px rgba(255,0,128,0.6);
+        }
+
+        /* Greenish Claim Box */
+        #claim {
+            margin: 40px auto 30px auto;
+            max-width: 700px;
+            background: linear-gradient(135deg, #0f5132 0%, #198754 60%, #d1e7dd 100%);
+            border: 4px solid #198754;
+            border-radius: 25px;
+            color: #d1e7dd;
+            font-family: 'Orbitron', 'Rajdhani', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-align: center;
+            text-shadow: 0 0 20px #198754, 0 0 10px #d1e7dd;
+            box-shadow: 0 0 50px 10px rgba(25,135,84,0.3), 0 0 100px 10px rgba(209,231,221,0.15);
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+            animation: claimGlow 1.2s infinite alternate;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+        }
+        #claim button {
+            background: linear-gradient(90deg, #198754, #28a745, #d1e7dd);
+            color: #fff;
+            border: none;
+            border-radius: 15px;
+            padding: 10px 30px;
+            font-size: 1.2rem;
+            font-family: 'Orbitron', 'Rajdhani', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 20px #198754;
+            transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+        }
+        #claim button:hover {
+            background: linear-gradient(90deg, #28a745, #198754, #d1e7dd);
+            box-shadow: 0 0 40px #28a745;
+            transform: scale(1.08);
+        }
+        @keyframes claimGlow {
+            0% { box-shadow: 0 0 50px 10px #198754, 0 0 100px 10px #d1e7dd; border-color: #198754; }
+            100% { box-shadow: 0 0 100px 20px #d1e7dd, 0 0 120px 20px #198754; border-color: #d1e7dd; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Scanning Effect -->
+    <div class="scan-line"></div>
+    
+    <!-- Energy Bar -->
+    <div class="energy-bar">
+        <div class="energy-fill"></div>
+    </div>
+
+    <!-- Animated Background Grid -->
+    <div class="grid-lines"></div>
+    
+    <!-- Floating Particles -->
+    <div id="particles"></div>
+
+    <!-- System Status -->
+    <div class="system-status">
+        <span class="status-indicator"></span>
+        CITY MANAGEMENT SYSTEM ONLINE
+        <span class="status-indicator"></span>
+    </div>
+
+    <h1 class="city-title">YOUR FUTURE CITY</h1>
+
+    <!-- Section Navigation -->
+   
+    
+    <div class="city-stats">
+        <div class="stat-card">
+            <h2>Total Population</h2>
+            <div class="stat-value">75</div>
+            <p>Active Citizens</p>
+        </div>
+        <div class="stat-card">
+            <h2>City Blocks</h2>
+            <div class="stat-value">36</div>
+            <p>Developable Areas left</p>
+        </div>
+    </div>
+ 
+    <div class="building-grid">
+        <div class="building-card">
+            <h1>Residential Complex</h1>
+            <img src="house.avif" alt="House" class="building-image">
+            <p>Housing for citizens</p>
+        </div>
+        <div class="building-card">
+            <h1>Residential Complex</h1>
+            <img src="house.avif" alt="House" class="building-image">
+            <p>Housing for citizens</p>
+        </div>
+        <div class="building-card">
+            <h1>Residential Complex</h1>
+            <img src="house.avif" alt="House" class="building-image">
+            <p>Housing for citizens</p>
+        </div>
+        <div class="building-card">
+            <h1>Police station</h1>
+            <img src="ps.png" alt="House" class="building-image">
+            <p>security of people</p>
+        </div>
+        <div class="building-card">
+            <h1>Dining Facility</h1>
+            <img src="restrunt.jpg" alt="Restaurant" class="building-image">
+            <p>Food service hub</p>
+        </div>
+        <div class="building-card">
+            <h1>Advanced Academy</h1>
+            <img src="school.png" alt="School 2" class="building-image">
+            <p>Higher education</p>
+        </div>
+        <div class="building-card">
+            <h1>Bar</h1>
+            <img src="bar.jpg" alt="Bar" class="building-image">
+            <p>Social and refreshment spot</p>
+        </div>
+        <div class="building-card">
+            <h1>Residential Complex</h1>
+            <img src="house.avif" alt="House" class="building-image">
+            <p>Housing for citizens</p>
+        </div>
+         <div class="building-card">
+            <h1>Residential Complex</h1>
+            <img src="house.avif" alt="House" class="building-image">
+            <p>Housing for citizens</p>
+        </div>
+         <div class="building-card">
+            <h1>Residential Complex</h1>
+            <img src="house.avif" alt="House" class="building-image">
+            <p>Housing for citizens</p>
+        </div>
+          <div class="building-card">
+            <h1>Dining Facility</h1>
+            <img src="restrunt.jpg" alt="Restaurant" class="building-image">
+            <p>Food service hub</p>
+        </div>
+          <div class="building-card">
+            <h1>Police station</h1>
+            <img src="ps.png" alt="House" class="building-image">
+            <p>security of people</p>
+        </div>
+        <div class="building-card">
+            <h1>Advanced Academy</h1>
+            <img src="school.png" alt="School 2" class="building-image">
+            <p>Higher education</p>
+        </div>
+    <a href="gangster.html" class="nav-button">← RETURN TO HUB</a>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 40;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Initialize particles on load
+        document.addEventListener('DOMContentLoaded', createParticles);
+        
+        // Add hover effects to building cards
+        document.querySelectorAll('.building-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.03)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Add glitch effect to title
+        function addGlitchEffect() {
+            const title = document.querySelector('.city-title');
+            setInterval(() => {
+                title.style.textShadow = `0 0 30px rgba(0,255,255,0.5), ${Math.random() * 10}px 0 rgba(255,0,128,0.5)`;
+                setTimeout(() => {
+                    title.style.textShadow = '0 0 30px rgba(0,255,255,0.5)';
+                }, 100);
+            }, 4000);
+        }
+
+        // Initialize effects
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            addGlitchEffect();
+        });
+    </script>
+</body>
+</html>
